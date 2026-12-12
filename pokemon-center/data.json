@@ -24,8 +24,8 @@
    "address": "Jewel Changi Airport #04-201/202/203",
    "mascot": "皮卡丘・索爾迦雷歐",
    "note": "2026/7/1 重新開幕，店鋪 Logo 換成索爾迦雷歐與皮卡丘。",
-   "imageUrl": "https://geekculture.co/wp-content/uploads/2026/06/Pokemon-Center-01-1200x800.jpg",
-   "imageSource": "Geek Culture"
+   "imageUrl": "https://shop.pokemon.co.jp/images/logos/logo-pokemoncenter-singapore.webp",
+   "imageSource": "Pokémon Center 官方網站 shop.pokemon.co.jp"
   },
   {
    "id": 3,
@@ -37,8 +37,8 @@
    "address": "centralwOrld 6F",
    "mascot": "皮卡丘・謝米",
    "note": "2026/12/1 開幕，招牌寶可夢是謝米。",
-   "imageUrl": null,
-   "imageSource": null
+   "imageUrl": "https://shop.pokemon.co.jp/images/logos/logo-pokemoncenter-bangkok.webp",
+   "imageSource": "Pokémon Center 官方網站 shop.pokemon.co.jp"
   },
   {
    "id": 4,
@@ -128,8 +128,8 @@
    "address": "LaLaport TOKYO-BAY 西館 2F",
    "mascot": "皮卡丘・電龍・瑪力露",
    "note": "",
-   "imageUrl": null,
-   "imageSource": null
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/04/20240412_114843-scaled-e1713094928827-600x774.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 11,
@@ -141,8 +141,8 @@
    "address": "橫濱 Sky Building 8F",
    "mascot": "皮卡丘・草苗龜・潤水鴨",
    "note": "",
-   "imageUrl": null,
-   "imageSource": null
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/0bb246543033688d49b1f7a7dadd52df8bb2b0eb.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 12,
@@ -468,8 +468,8 @@
    "saleStart": null,
    "saleEnd": null,
    "id": 13,
-   "imageUrl": "https://geekculture.co/wp-content/uploads/2026/06/Pokemon-Center-01-1200x800.jpg",
-   "imageSource": "Geek Culture"
+   "imageUrl": "https://shop.pokemon.co.jp/images/logos/logo-pokemoncenter-singapore.webp",
+   "imageSource": "Pokémon Center 官方網站 shop.pokemon.co.jp"
   },
   {
    "centerId": 2,
@@ -516,8 +516,8 @@
    "saleStart": null,
    "saleEnd": null,
    "id": 16,
-   "imageUrl": null,
-   "imageSource": null
+   "imageUrl": "https://shop.pokemon.co.jp/images/logos/logo-pokemoncenter-bangkok.webp",
+   "imageSource": "Pokémon Center 官方網站 shop.pokemon.co.jp"
   },
   {
    "centerId": 4,
