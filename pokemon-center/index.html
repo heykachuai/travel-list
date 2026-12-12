@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pokémon Center 清單</title>
-<meta name="description" content="Pokémon Center 中心、限定商品、徽章與活動唯讀清單">
+<meta name="description" content="Pokémon Center 中心、限定商品、徽章與活動清單，可在本機標記已買過／可交換">
 <meta name="theme-color" content="#e3350d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -37,10 +37,18 @@ details.center summary{cursor:pointer;list-style:none}
 .badge-card{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 5px #0001;cursor:pointer;text-align:left;border:0;font:inherit;color:inherit}
 .badge-card img{width:100%;height:110px;object-fit:contain;background:#fffdf5;border-radius:10px}
 .badge-card .ph{width:100%;height:110px;font-size:44px}
+.marks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.marks button{padding:6px 12px;border:1px solid #cfd8dc;border-radius:999px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#455a64}
+.marks button.on-bought{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.marks button.on-notbought{background:#263238;border-color:#263238;color:#fff}
+.marks button.on-trade{background:#ef6c00;border-color:#ef6c00;color:#fff}
+.qty{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.qty button{width:26px;height:26px;padding:0;border-radius:50%}
+.clearmarks{margin-top:8px;padding:7px 14px;border:1px solid #cfd8dc;border-radius:999px;background:#fff;font-size:13px;cursor:pointer;color:#c62828}
 footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;line-height:1.7}
 @media(max-width:420px){.badge-grid{grid-template-columns:1fr 1fr}.thumb,.ph{width:48px;height:48px;flex-basis:48px}}
 </style></head><body>
-<header><h1>Pokémon Center 清單</h1><p>中心・限定商品・徽章・活動（唯讀分享）</p></header>
+<header><h1>Pokémon Center 清單</h1><p>中心・限定商品・徽章・活動（標記只存在你的裝置）</p></header>
 <nav class="tabs">
 <button id="tab-home" class="on" onclick="show('home')">首頁</button>
 <button id="tab-list" onclick="show('list')">清單</button>
@@ -48,9 +56,20 @@ footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;lin
 </nav>
 <main id="app">載入中…</main>
 <footer>資料更新：<span id="updated"></span>・價格為原價，備註含代購參考價<br>
-圖片以連結方式引用，版權屬原權利人，詳見<a href="license.html">授權聲明</a></footer>
+圖片以連結方式引用，版權屬原權利人，詳見<a href="license.html">授權聲明</a><br><button class="clearmarks" onclick="clearMarks()">清除我的全部標記</button></footer>
 <script>
 let D=null,tab='home',region='japan',query='',openCenter=null,hlProduct=null;
+const openSet=new Set();
+const MKEY='pokemon-center-marks-v1';
+let marks={};try{marks=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){marks={}}
+const saveMarks=()=>{try{localStorage.setItem(MKEY,JSON.stringify(marks))}catch(e){}};
+const getMark=id=>marks[id]||{status:'notbought',qty:1};
+function rerenderKeep(){const y=window.scrollY;render();window.scrollTo(0,y)}
+function setStatus(id,st,ev){if(ev)ev.stopPropagation();const m=getMark(id);marks[id]={status:st,qty:m.qty||1};saveMarks();rerenderKeep()}
+function setQty(id,d,ev){if(ev)ev.stopPropagation();const m=getMark(id);marks[id]={status:'trade',qty:Math.max(1,(m.qty||1)+d)};saveMarks();rerenderKeep()}
+function clearMarks(){if(!Object.keys(marks).length){alert('目前沒有標記');return}if(confirm('清除這台裝置上的全部標記？')){marks={};saveMarks();rerenderKeep()}}
+function markBar(p){const m=getMark(p.id);const b=(st,label)=>`<button class="${m.status===st?'on-'+st:''}" onclick="setStatus(${p.id},'${st}',event)">${label}</button>`;
+ return `<div class="marks">${b('bought','已買過')}${b('notbought','未買過')}${b('trade','可交換')}${m.status==='trade'?`<span class="qty"><button onclick="setQty(${p.id},-1,event)">−</button>×${m.qty||1}<button onclick="setQty(${p.id},1,event)">＋</button></span>`:''}</div>`}
 const cur={JPY:'¥',TWD:'NT$',SGD:'S$',THB:'฿'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon=c=>c==='徽章'?'🏅':c==='玩偶'?'🧸':c==='吉祥物'?'🔑':'🎁';
@@ -59,7 +78,7 @@ function img(p,cls){return p.imageUrl?`<img class="${cls}" src="${esc(p.imageUrl
 function prod(p){return `<div class="prod ${hlProduct===p.id?'hl':''}" id="prod-${p.id}"><div class="row">${img(p,'thumb')}<div class="grow">
 <span class="name">${esc(p.nameZh)}</span>${p.price!=null?` <span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}
 <div class="alt">${esc(p.nameAlt)}</div>
-<div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}${p.imageSource?`<br><small>圖片來源：${esc(p.imageSource)}</small>`:''}</div>
+<div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}${p.imageSource?`<br><small>圖片來源：${esc(p.imageSource)}</small>`:''}</div>${markBar(p)}
 </div></div></div>`}
 function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+t).classList.add('on');render();window.scrollTo(0,0)}
 function setRegion(r){region=r;render()}
@@ -72,14 +91,15 @@ function render(){const app=document.getElementById('app');if(!D)return;
   +'<h2>期間限定商品</h2>'+D.products.filter(p=>p.limited).map(p=>`<div class="card"><div class="meta">${esc(center(p.centerId)?.nameZh||'')}</div>${prod(p)}</div>`).join('');return}
  if(tab==='badges'){
   const bs=D.products.filter(p=>p.category==='徽章');
-  app.innerHTML=`<h2>全部徽章（${bs.length} 枚，點徽章跳回所屬中心）</h2><div class="badge-grid">`+bs.map(p=>`<button class="badge-card" onclick="goBadge(${p.id})">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="${esc(p.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="name" style="margin-top:6px">${esc(center(p.centerId)?.nameZh||'')}</div><div class="alt">${esc(p.nameAlt)}</div><div class="meta">${p.price!=null?`<span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}</div></button>`).join('')+'</div>';return}
+  const nb=bs.filter(p=>getMark(p.id).status==='bought').length,nt=bs.filter(p=>getMark(p.id).status==='trade').length;
+  app.innerHTML=`<h2>全部徽章（${bs.length} 枚，已買過 ${nb}・可交換 ${nt}，點徽章跳回所屬中心）</h2><div class="badge-grid">`+bs.map(p=>`<div class="badge-card" onclick="goBadge(${p.id})">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="${esc(p.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="name" style="margin-top:6px">${esc(center(p.centerId)?.nameZh||'')}</div><div class="alt">${esc(p.nameAlt)}</div><div class="meta">${p.price!=null?`<span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}</div>${markBar(p)}</div>`).join('')+'</div>';return}
  const q=query.trim().toLowerCase();
  const centers=D.centers.filter(c=>c.region===region).filter(c=>!q||(c.nameZh+c.nameAlt+c.city).toLowerCase().includes(q)||D.products.some(p=>p.centerId===c.id&&(p.nameZh+p.nameAlt).toLowerCase().includes(q)));
  app.innerHTML=`<div class="region"><button class="${region==='japan'?'on':''}" onclick="setRegion('japan')">日本</button><button class="${region==='overseas'?'on':''}" onclick="setRegion('overseas')">海外</button></div>
  <details class="filters" ${q?'open':''}><summary>搜尋／篩選</summary><input id="q" placeholder="搜尋中心或商品（中日文皆可）" value="${esc(query)}" oninput="query=this.value;render();const i=document.getElementById('q');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></details>`
  +centers.map(c=>{let ps=D.products.filter(p=>p.centerId===c.id);if(q)ps=ps.filter(p=>(p.nameZh+p.nameAlt).toLowerCase().includes(q)||(c.nameZh+c.nameAlt).toLowerCase().includes(q));
   const badges=ps.filter(p=>p.category==='徽章'),others=ps.filter(p=>p.category!=='徽章');
-  return `<details class="card center" ${openCenter===c.id||q?'open':''}><summary><div class="row">${c.imageUrl?`<img class="thumb" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)} Logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="grow"><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${D.products.filter(p=>p.centerId===c.id).length} 筆（點開展開）</div></div></div></summary>${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
+  return `<details class="card center" ${openCenter===c.id||openSet.has(c.id)||q?'open':''} ontoggle="this.open?openSet.add(${c.id}):openSet.delete(${c.id})"><summary><div class="row">${c.imageUrl?`<img class="thumb" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)} Logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="grow"><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${D.products.filter(p=>p.centerId===c.id).length} 筆・已買過 ${D.products.filter(p=>p.centerId===c.id&&getMark(p.id).status==='bought').length} 筆（點開展開）</div></div></div></summary>${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('updated').textContent=d.updatedAt;render()}).catch(()=>{document.getElementById('app').textContent='資料載入失敗，請檢查網路後重新整理。'});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script></body></html>

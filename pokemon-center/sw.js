@@ -1,4 +1,4 @@
-const CACHE = 'pokemon-center-v2';
+const CACHE = 'pokemon-center-v3';
 const ASSETS = ['./', './index.html', './license.html', './data.json', './manifest.json', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
