@@ -45,6 +45,10 @@ details.center summary{cursor:pointer;list-style:none}
 .qty{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
 .qty button{width:26px;height:26px;padding:0;border-radius:50%}
 .clearmarks{margin-top:8px;padding:7px 14px;border:1px solid #cfd8dc;border-radius:999px;background:#fff;font-size:13px;cursor:pointer;color:#c62828}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:1px}
+.chip.live{background:#2e7d32;color:#fff}.chip.soon{background:#ffb300;color:#263238}.chip.ended{background:#90a4ae;color:#fff}
+.jump{margin-top:8px;padding:6px 12px;border:1px solid #cfd8dc;border-radius:999px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#1565c0}
+.center-photo{width:100%;max-height:180px;object-fit:contain;background:#fffdf5;border-radius:10px;margin:8px 0}
 footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;line-height:1.7}
 @media(max-width:420px){.badge-grid{grid-template-columns:1fr 1fr}.thumb,.ph{width:48px;height:48px;flex-basis:48px}}
 </style></head><body>
@@ -59,7 +63,10 @@ footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;lin
 圖片以連結方式引用，版權屬原權利人，詳見<a href="license.html">授權聲明</a><br><button class="clearmarks" onclick="clearMarks()">清除我的全部標記</button></footer>
 <script>
 let D=null,tab='home',region='japan',query='',openCenter=null,hlProduct=null;
-const openSet=new Set();
+const openSet=new Set();let badgeFilter='all';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daysTo=ds=>Math.round((new Date(ds+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/864e5);
+function eventChip(e){const t=todayStr();if(e.endDate&&e.endDate<t)return '<span class="chip ended">已結束</span>';if(e.startDate<=t)return '<span class="chip live">進行中</span>';const d=daysTo(e.startDate);return `<span class="chip soon">${d===0?'今天開始':'還有 '+d+' 天'}</span>`}
 const MKEY='pokemon-center-marks-v1';
 let marks={};try{marks=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){marks={}}
 const saveMarks=()=>{try{localStorage.setItem(MKEY,JSON.stringify(marks))}catch(e){}};
@@ -78,7 +85,7 @@ function img(p,cls){return p.imageUrl?`<img class="${cls}" src="${esc(p.imageUrl
 function prod(p){return `<div class="prod ${hlProduct===p.id?'hl':''}" id="prod-${p.id}"><div class="row">${img(p,'thumb')}<div class="grow">
 <span class="name">${esc(p.nameZh)}</span>${p.price!=null?` <span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}
 <div class="alt">${esc(p.nameAlt)}</div>
-<div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}${p.imageSource?`<br><small>圖片來源：${esc(p.imageSource)}</small>`:''}</div>${markBar(p)}
+<div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleEnd&&p.saleEnd<todayStr()?'<span class="chip ended">販售已結束</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}${p.imageSource?`<br><small>圖片來源：${esc(p.imageSource)}</small>`:''}</div>${markBar(p)}
 </div></div></div>`}
 function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+t).classList.add('on');render();window.scrollTo(0,0)}
 function setRegion(r){region=r;render()}
@@ -86,20 +93,22 @@ function goBadge(pid){const p=D.products.find(x=>x.id===pid);if(!p)return;region
  setTimeout(()=>{const el=document.getElementById('prod-'+pid);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},60)}
 function render(){const app=document.getElementById('app');if(!D)return;
  if(tab==='home'){
-  const ev=[...D.events].sort((a,b)=>(a.centerId===1?0:1)-(b.centerId===1?0:1)||a.startDate.localeCompare(b.startDate));
-  app.innerHTML='<h2>限定活動（臺北優先）</h2>'+ev.map(e=>`<div class="card"><div class="name">${esc(e.title)}</div><div class="meta">${esc(center(e.centerId)?.nameZh||'')}<br>${esc(e.startDate)}${e.endDate&&e.endDate!==e.startDate?' – '+esc(e.endDate):''} ${esc(e.timeText)}<br>${esc(e.detail)}${e.sourceUrl?` <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">官方公告</a>`:''}</div></div>`).join('')
-  +'<h2>期間限定商品</h2>'+D.products.filter(p=>p.limited).map(p=>`<div class="card"><div class="meta">${esc(center(p.centerId)?.nameZh||'')}</div>${prod(p)}</div>`).join('');return}
+  const ev=D.events.filter(e=>(!e.endDate||e.endDate>=todayStr())&&daysTo(e.startDate)<=31).sort((a,b)=>(a.centerId===1?0:1)-(b.centerId===1?0:1)||a.startDate.localeCompare(b.startDate));
+  app.innerHTML='<h2>未來一個月限定活動（臺北優先）</h2>'+(ev.length?'':'<div class="card">目前沒有進行中或即將開始的活動。</div>')+ev.map(e=>`<div class="card"><div class="name">${esc(e.title)}${eventChip(e)}</div><div class="meta">${esc(center(e.centerId)?.nameZh||'')}<br>${esc(e.startDate)}${e.endDate&&e.endDate!==e.startDate?' – '+esc(e.endDate):''} ${esc(e.timeText)}<br>${esc(e.detail)}${e.sourceUrl?` <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">官方公告</a>`:''}</div></div>`).join('')
+  +'<h2>期間限定商品</h2>'+D.products.filter(p=>p.limited&&(!p.saleEnd||p.saleEnd>=todayStr())).map(p=>`<div class="card"><div class="meta">${esc(center(p.centerId)?.nameZh||'')}</div>${prod(p)}<button class="jump" onclick="goBadge(${p.id})">到所屬中心查看</button></div>`).join('');return}
  if(tab==='badges'){
   const bs=D.products.filter(p=>p.category==='徽章');
-  const nb=bs.filter(p=>getMark(p.id).status==='bought').length,nt=bs.filter(p=>getMark(p.id).status==='trade').length;
-  app.innerHTML=`<h2>全部徽章（${bs.length} 枚，已買過 ${nb}・可交換 ${nt}，點徽章跳回所屬中心）</h2><div class="badge-grid">`+bs.map(p=>`<div class="badge-card" onclick="goBadge(${p.id})">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="${esc(p.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="name" style="margin-top:6px">${esc(center(p.centerId)?.nameZh||'')}</div><div class="alt">${esc(p.nameAlt)}</div><div class="meta">${p.price!=null?`<span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}</div>${markBar(p)}</div>`).join('')+'</div>';return}
+  const cnt=st=>bs.filter(p=>getMark(p.id).status===st).length;
+  const shown=badgeFilter==='all'?bs:bs.filter(p=>getMark(p.id).status===badgeFilter);
+  const fc=(v,label,n)=>`<button class="${badgeFilter===v?'on':''}" onclick="badgeFilter='${v}';rerenderKeep()">${label} ${n}</button>`;
+  app.innerHTML=`<h2>全部徽章（${bs.length} 枚，點徽章跳回所屬中心）</h2><div class="region">${fc('all','全部',bs.length)}${fc('bought','已買過',cnt('bought'))}${fc('notbought','未買過',cnt('notbought'))}${fc('trade','可交換',cnt('trade'))}</div>`+(shown.length?'<div class="badge-grid">':'<div class="card">這個狀態目前沒有徽章。</div>')+shown.map(p=>`<div class="badge-card" onclick="goBadge(${p.id})">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="${esc(p.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="name" style="margin-top:6px">${esc(center(p.centerId)?.nameZh||'')}</div><div class="alt">${esc(p.nameAlt)}</div><div class="meta">${p.price!=null?`<span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}</div>${markBar(p)}</div>`).join('')+(shown.length?'</div>':'');return}
  const q=query.trim().toLowerCase();
  const centers=D.centers.filter(c=>c.region===region).filter(c=>!q||(c.nameZh+c.nameAlt+c.city).toLowerCase().includes(q)||D.products.some(p=>p.centerId===c.id&&(p.nameZh+p.nameAlt).toLowerCase().includes(q)));
  app.innerHTML=`<div class="region"><button class="${region==='japan'?'on':''}" onclick="setRegion('japan')">日本</button><button class="${region==='overseas'?'on':''}" onclick="setRegion('overseas')">海外</button></div>
  <details class="filters" ${q?'open':''}><summary>搜尋／篩選</summary><input id="q" placeholder="搜尋中心或商品（中日文皆可）" value="${esc(query)}" oninput="query=this.value;render();const i=document.getElementById('q');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></details>`
  +centers.map(c=>{let ps=D.products.filter(p=>p.centerId===c.id);if(q)ps=ps.filter(p=>(p.nameZh+p.nameAlt).toLowerCase().includes(q)||(c.nameZh+c.nameAlt).toLowerCase().includes(q));
   const badges=ps.filter(p=>p.category==='徽章'),others=ps.filter(p=>p.category!=='徽章');
-  return `<details class="card center" ${openCenter===c.id||openSet.has(c.id)||q?'open':''} ontoggle="this.open?openSet.add(${c.id}):openSet.delete(${c.id})"><summary><div class="row">${c.imageUrl?`<img class="thumb" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)} Logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="grow"><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${D.products.filter(p=>p.centerId===c.id).length} 筆・已買過 ${D.products.filter(p=>p.centerId===c.id&&getMark(p.id).status==='bought').length} 筆（點開展開）</div></div></div></summary>${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
+  return `<details class="card center" ${openCenter===c.id||openSet.has(c.id)||q?'open':''} ontoggle="this.open?openSet.add(${c.id}):openSet.delete(${c.id})"><summary><div class="row">${c.imageUrl?`<img class="thumb" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)} Logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="grow"><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${D.products.filter(p=>p.centerId===c.id).length} 筆・已買過 ${D.products.filter(p=>p.centerId===c.id&&getMark(p.id).status==='bought').length} 筆（點開展開）</div></div></div></summary>${c.imageUrl?`<img class="center-photo" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${c.imageSource?`<div class="meta"><small>圖片來源：${esc(c.imageSource)}</small></div>`:''}${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('updated').textContent=d.updatedAt;render()}).catch(()=>{document.getElementById('app').textContent='資料載入失敗，請檢查網路後重新整理。'});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script></body></html>
