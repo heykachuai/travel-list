@@ -9,37 +9,77 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="寶可夢中心">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff8e1;color:#263238}
-header{position:sticky;top:0;background:#e3350d;color:#fff;padding:14px 16px;z-index:5}
-h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
-.tabs{display:flex;gap:8px;padding:10px 16px 0}.tabs button{flex:1;padding:10px;border:0;border-radius:999px;background:#fff;font-size:16px;font-weight:700;box-shadow:0 1px 4px #0002}
+header{background:#e3350d;color:#fff;padding:14px 16px 10px}h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;padding:10px 14px;background:#fff8e1}
+.tabs button{flex:1;padding:10px;border:0;border-radius:999px;background:#fff;font-size:16px;font-weight:700;box-shadow:0 1px 4px #0002;cursor:pointer}
 .tabs button.on{background:#263238;color:#fff}
-main{max-width:760px;margin:auto;padding:12px 14px 40px}
-h2{font-size:18px;margin:20px 2px 8px}.card{background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 5px #0001}
-.name{font-weight:800;font-size:16px}.alt{color:#607d8b;font-size:12px;margin-top:1px}.meta{color:#455a64;font-size:13px;margin-top:5px;line-height:1.55}
-.price{color:#c62828;font-weight:800}.tag{display:inline-block;background:#fff3c4;border-radius:999px;padding:1px 8px;font-size:12px;margin-right:4px}
-a{color:#1565c0;text-decoration:none}details.card summary{cursor:pointer;list-style:none}.prod{border-top:1px solid #eee;padding:9px 0}.prod:first-of-type{border-top:0}
-.icon{font-size:20px;margin-right:6px}footer{text-align:center;color:#78909c;font-size:12px;padding:20px}
+main{max-width:760px;margin:auto;padding:4px 14px 24px}h2{font-size:18px;margin:18px 2px 8px}
+.card{background:#fff;border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 5px #0001}
+.name{font-weight:800;font-size:15px}.alt{color:#607d8b;font-size:12px;margin-top:1px}
+.meta{color:#455a64;font-size:13px;margin-top:4px;line-height:1.55}.price{color:#c62828;font-weight:800}
+.tag{display:inline-block;background:#fff3c4;border-radius:999px;padding:1px 8px;font-size:12px;margin-right:4px}
+a{color:#1565c0;text-decoration:none}
+.region{display:flex;gap:8px;margin:6px 0}.region button{flex:1;padding:9px;border:0;border-radius:999px;background:#fff;font-weight:700;box-shadow:0 1px 4px #0002;cursor:pointer}
+.region button.on{background:#e3350d;color:#fff}
+details.filters{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 5px #0001}
+details.filters summary{cursor:pointer;font-weight:700;font-size:14px}
+details.filters input{width:100%;margin-top:8px;padding:9px;border:1px solid #cfd8dc;border-radius:10px;font-size:15px}
+details.center summary{cursor:pointer;list-style:none}
+.row{display:flex;gap:10px;align-items:flex-start}
+.thumb{width:56px;height:56px;flex:0 0 56px;border-radius:10px;object-fit:cover;background:#fff3c4}
+.ph{width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-size:26px}
+.grow{flex:1;min-width:0}
+.prod{border-top:1px solid #eee;padding:10px 0}.prod.hl{background:#fff8e1;border-radius:10px;outline:2px solid #ffb300}
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge-card{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 5px #0001;cursor:pointer;text-align:left;border:0;font:inherit;color:inherit}
+.badge-card img{width:100%;height:110px;object-fit:contain;background:#fffdf5;border-radius:10px}
+.badge-card .ph{width:100%;height:110px;font-size:44px}
+footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;line-height:1.7}
+@media(max-width:420px){.badge-grid{grid-template-columns:1fr 1fr}.thumb,.ph{width:48px;height:48px;flex-basis:48px}}
 </style></head><body>
 <header><h1>Pokémon Center 清單</h1><p>中心・限定商品・徽章・活動（唯讀分享）</p></header>
-<nav class="tabs"><button id="tab-japan" class="on" onclick="show('japan')">日本</button><button id="tab-overseas" onclick="show('overseas')">海外</button><button id="tab-events" onclick="show('events')">活動</button></nav>
+<nav class="tabs">
+<button id="tab-home" class="on" onclick="show('home')">首頁</button>
+<button id="tab-list" onclick="show('list')">清單</button>
+<button id="tab-badges" onclick="show('badges')">徽章</button>
+</nav>
 <main id="app">載入中…</main>
-<footer>資料更新：<span id="updated"></span>・價格為原價，備註含代購參考價</footer>
+<footer>資料更新：<span id="updated"></span>・價格為原價，備註含代購參考價<br>
+圖片以連結方式引用，版權屬原權利人，詳見<a href="license.html">授權聲明</a></footer>
 <script>
-let D=null,region='japan';
+let D=null,tab='home',region='japan',query='',openCenter=null,hlProduct=null;
 const cur={JPY:'¥',TWD:'NT$',SGD:'S$',THB:'฿'};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon=c=>c==='徽章'?'🏅':c==='玩偶'?'🧸':c==='吉祥物'?'🔑':'🎁';
-function prod(p){return `<div class="prod"><span class="icon">${icon(p.category)}</span><span class="name">${esc(p.nameZh)}</span>${p.price!=null?` <span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}<div class="alt">${esc(p.nameAlt)}</div><div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}</div></div>`}
-function show(r){region=r;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+r).classList.add('on');render()}
+const center=id=>D.centers.find(c=>c.id===id);
+function img(p,cls){return p.imageUrl?`<img class="${cls}" src="${esc(p.imageUrl)}" alt="${esc(p.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>${icon(p.category)}</div>'">`:`<div class="ph">${icon(p.category)}</div>`}
+function prod(p){return `<div class="prod ${hlProduct===p.id?'hl':''}" id="prod-${p.id}"><div class="row">${img(p,'thumb')}<div class="grow">
+<span class="name">${esc(p.nameZh)}</span>${p.price!=null?` <span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}
+<div class="alt">${esc(p.nameAlt)}</div>
+<div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}${p.imageSource?`<br><small>圖片來源：${esc(p.imageSource)}</small>`:''}</div>
+</div></div></div>`}
+function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+t).classList.add('on');render();window.scrollTo(0,0)}
+function setRegion(r){region=r;render()}
+function goBadge(pid){const p=D.products.find(x=>x.id===pid);if(!p)return;region=center(p.centerId).region;openCenter=p.centerId;hlProduct=pid;show('list');
+ setTimeout(()=>{const el=document.getElementById('prod-'+pid);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},60)}
 function render(){const app=document.getElementById('app');if(!D)return;
- if(region==='events'){app.innerHTML='<h2>限定活動（臺北為主）</h2>'+D.events.map(e=>`<div class="card"><div class="name">${esc(e.title)}</div><div class="meta">${esc(e.startDate)}${e.endDate&&e.endDate!==e.startDate?' – '+esc(e.endDate):''} ${esc(e.timeText)}<br>${esc(e.detail)}${e.sourceUrl?` <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">官方公告</a>`:''}</div></div>`).join('')+'<h2>期間限定商品</h2>'+D.products.filter(p=>p.limited).map(p=>`<div class="card">${prod(p)}</div>`).join('');return}
- const centers=D.centers.filter(c=>c.region===region);
- app.innerHTML=centers.map(c=>{const ps=D.products.filter(p=>p.centerId===c.id);const badges=ps.filter(p=>p.category==='徽章');const others=ps.filter(p=>p.category!=='徽章');
- return `<details class="card"><summary><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${ps.length} 筆（點開展開）</div></summary>${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
+ if(tab==='home'){
+  const ev=[...D.events].sort((a,b)=>(a.centerId===1?0:1)-(b.centerId===1?0:1)||a.startDate.localeCompare(b.startDate));
+  app.innerHTML='<h2>限定活動（臺北優先）</h2>'+ev.map(e=>`<div class="card"><div class="name">${esc(e.title)}</div><div class="meta">${esc(center(e.centerId)?.nameZh||'')}<br>${esc(e.startDate)}${e.endDate&&e.endDate!==e.startDate?' – '+esc(e.endDate):''} ${esc(e.timeText)}<br>${esc(e.detail)}${e.sourceUrl?` <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">官方公告</a>`:''}</div></div>`).join('')
+  +'<h2>期間限定商品</h2>'+D.products.filter(p=>p.limited).map(p=>`<div class="card"><div class="meta">${esc(center(p.centerId)?.nameZh||'')}</div>${prod(p)}</div>`).join('');return}
+ if(tab==='badges'){
+  const bs=D.products.filter(p=>p.category==='徽章');
+  app.innerHTML=`<h2>全部徽章（${bs.length} 枚，點徽章跳回所屬中心）</h2><div class="badge-grid">`+bs.map(p=>`<button class="badge-card" onclick="goBadge(${p.id})">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="${esc(p.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="name" style="margin-top:6px">${esc(center(p.centerId)?.nameZh||'')}</div><div class="alt">${esc(p.nameAlt)}</div><div class="meta">${p.price!=null?`<span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}</div></button>`).join('')+'</div>';return}
+ const q=query.trim().toLowerCase();
+ const centers=D.centers.filter(c=>c.region===region).filter(c=>!q||(c.nameZh+c.nameAlt+c.city).toLowerCase().includes(q)||D.products.some(p=>p.centerId===c.id&&(p.nameZh+p.nameAlt).toLowerCase().includes(q)));
+ app.innerHTML=`<div class="region"><button class="${region==='japan'?'on':''}" onclick="setRegion('japan')">日本</button><button class="${region==='overseas'?'on':''}" onclick="setRegion('overseas')">海外</button></div>
+ <details class="filters" ${q?'open':''}><summary>搜尋／篩選</summary><input id="q" placeholder="搜尋中心或商品（中日文皆可）" value="${esc(query)}" oninput="query=this.value;render();const i=document.getElementById('q');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></details>`
+ +centers.map(c=>{let ps=D.products.filter(p=>p.centerId===c.id);if(q)ps=ps.filter(p=>(p.nameZh+p.nameAlt).toLowerCase().includes(q)||(c.nameZh+c.nameAlt).toLowerCase().includes(q));
+  const badges=ps.filter(p=>p.category==='徽章'),others=ps.filter(p=>p.category!=='徽章');
+  return `<details class="card center" ${openCenter===c.id||q?'open':''}><summary><div class="row">${c.imageUrl?`<img class="thumb" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)} Logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="grow"><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${D.products.filter(p=>p.centerId===c.id).length} 筆（點開展開）</div></div></div></summary>${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('updated').textContent=d.updatedAt;render()}).catch(()=>{document.getElementById('app').textContent='資料載入失敗，請檢查網路後重新整理。'});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script></body></html>

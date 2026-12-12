@@ -10,7 +10,9 @@
    "city": "臺北市",
    "address": "新光三越信義新天地 A11 3F（松壽路 11 號）",
    "mascot": "皮卡丘・快龍",
-   "note": "臺灣唯一寶可夢中心，招牌是快龍背著皮卡丘。"
+   "note": "臺灣唯一寶可夢中心，招牌是快龍背著皮卡丘。",
+   "imageUrl": "https://tw.portal-pokemon.com/public_assets/images/shop/tw/pokemon_pikachu_kairyu.png",
+   "imageSource": "台灣寶可夢官方網站"
   },
   {
    "id": 2,
@@ -21,7 +23,9 @@
    "city": "新加坡",
    "address": "Jewel Changi Airport #04-201/202/203",
    "mascot": "皮卡丘・索爾迦雷歐",
-   "note": "2026/7/1 重新開幕，店鋪 Logo 換成索爾迦雷歐與皮卡丘。"
+   "note": "2026/7/1 重新開幕，店鋪 Logo 換成索爾迦雷歐與皮卡丘。",
+   "imageUrl": "https://geekculture.co/wp-content/uploads/2026/06/Pokemon-Center-01-1200x800.jpg",
+   "imageSource": "Geek Culture"
   },
   {
    "id": 3,
@@ -32,7 +36,9 @@
    "city": "曼谷",
    "address": "centralwOrld 6F",
    "mascot": "皮卡丘・謝米",
-   "note": "2026/12/1 開幕，招牌寶可夢是謝米。"
+   "note": "2026/12/1 開幕，招牌寶可夢是謝米。",
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "id": 4,
@@ -43,7 +49,9 @@
    "city": "北海道札幌市",
    "address": "大丸札幌店 8F",
    "mascot": "阿羅拉六尾・皮卡丘・新葉喵",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/o0480036013803369165.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 5,
@@ -54,7 +62,9 @@
    "city": "宮城縣仙台市",
    "address": "仙台 PARCO 本館 3F",
    "mascot": "皮卡丘・比克提尼",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/03/20250318_155150-scaled-e1742280947860-600x695.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 6,
@@ -65,7 +75,9 @@
    "city": "東京都中央區",
    "address": "日本橋高島屋 S.C. 東館 5F（附設寶可夢咖啡廳）",
    "mascot": "皮卡丘・夢幻",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/o0480036014132718165.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 7,
@@ -76,7 +88,9 @@
    "city": "東京都豐島區",
    "address": "池袋太陽城 alpa 2F",
    "mascot": "皮卡丘・密勒頓",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/megatokyo3.png",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 8,
@@ -87,7 +101,9 @@
    "city": "東京都澀谷區",
    "address": "澀谷 PARCO 6F",
    "mascot": "超夢・夢幻",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://prtimes.jp/i/7657/30/resize/d7657-30-153746-2.jpg",
+   "imageSource": "PR TIMES 官方新聞稿"
   },
   {
    "id": 9,
@@ -98,7 +114,9 @@
    "city": "東京都墨田區",
    "address": "東京晴空塔城 Solamachi",
    "mascot": "皮卡丘・烈空坐",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/goods20.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 10,
@@ -109,7 +127,9 @@
    "city": "千葉縣船橋市",
    "address": "LaLaport TOKYO-BAY 西館 2F",
    "mascot": "皮卡丘・電龍・瑪力露",
-   "note": ""
+   "note": "",
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "id": 11,
@@ -120,7 +140,9 @@
    "city": "神奈川縣橫濱市",
    "address": "橫濱 Sky Building 8F",
    "mascot": "皮卡丘・草苗龜・潤水鴨",
-   "note": ""
+   "note": "",
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "id": 12,
@@ -131,7 +153,9 @@
    "city": "愛知縣名古屋市",
    "address": "名古屋 PARCO 東館 2F",
    "mascot": "皮卡丘・時拉比",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/10/20241027_172909-scaled-e1730018262854-600x705.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 13,
@@ -142,7 +166,9 @@
    "city": "石川縣金澤市",
    "address": "金澤 FORUS 5F",
    "mascot": "皮卡丘・美納斯",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/400x400.png",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 14,
@@ -153,7 +179,9 @@
    "city": "京都府京都市",
    "address": "京都經濟中心 SUINA 室町 2F",
    "mascot": "皮卡丘・鳳王",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/008.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 15,
@@ -164,7 +192,9 @@
    "city": "大阪府大阪市",
    "address": "大丸心齋橋店 本館 9F（附設寶可夢咖啡廳）",
    "mascot": "皮卡丘・呆火鱷・喵喵",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/pcodx_logo_800_600-600x450.png",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 16,
@@ -175,7 +205,9 @@
    "city": "大阪府大阪市",
    "address": "LUCUA Osaka 13F",
    "mascot": "皮卡丘・故勒頓",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/500x500.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 17,
@@ -186,7 +218,9 @@
    "city": "廣島縣廣島市",
    "address": "ekie 2F",
    "mascot": "皮卡丘・紅色暴鯉龍",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/04/pch_logo800-600x450.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 18,
@@ -197,7 +231,9 @@
    "city": "香川縣高松市",
    "address": "丸龜町 Green 東館 1F",
    "mascot": "皮卡丘・呆呆獸",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/11/slider1-09-600x600.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 19,
@@ -208,7 +244,9 @@
    "city": "福岡縣福岡市",
    "address": "博多丸井 2F",
    "mascot": "皮卡丘・拉帝亞斯・拉帝歐斯",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/07/PCF_staffvoice_main_800-600px_5-600x450.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "id": 20,
@@ -219,7 +257,9 @@
    "city": "沖繩縣中頭郡",
    "address": "AEON MALL 沖繩來客夢 1F",
    "mascot": "皮卡丘・風速狗",
-   "note": ""
+   "note": "",
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2022/08/logopin-600x445.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   }
  ],
  "products": [
@@ -234,7 +274,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 1,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -247,7 +290,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 2,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -260,7 +306,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 3,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -273,7 +322,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 4,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -286,7 +338,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 5,
+   "imageUrl": "https://tw.portal-pokemon.com/public_assets/images/shop/tw/pokemon_pikachu_kairyu.png",
+   "imageSource": "台灣寶可夢官方網站"
   },
   {
    "centerId": 1,
@@ -299,7 +354,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": "2026-12-05",
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 6,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -312,7 +370,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": "2026-12-05",
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 7,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -325,7 +386,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": "2026-12-05",
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 8,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -338,7 +402,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": "2026-11-21",
-   "saleEnd": "2027-01-03"
+   "saleEnd": "2027-01-03",
+   "id": 9,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -351,7 +418,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 10,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -364,7 +434,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": "2026-12-04",
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 11,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 1,
@@ -377,7 +450,10 @@
    "sourceUrl": null,
    "limited": true,
    "saleStart": "2026-12-05",
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 12,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 2,
@@ -390,7 +466,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 13,
+   "imageUrl": "https://geekculture.co/wp-content/uploads/2026/06/Pokemon-Center-01-1200x800.jpg",
+   "imageSource": "Geek Culture"
   },
   {
    "centerId": 2,
@@ -403,7 +482,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 14,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 2,
@@ -416,7 +498,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 15,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 3,
@@ -429,7 +514,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 16,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 4,
@@ -442,7 +530,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46704.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 17,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/o0480036013803369165.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 4,
@@ -455,7 +546,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 18,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 5,
@@ -468,7 +562,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/53046.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 19,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/03/20250318_155150-scaled-e1742280947860-600x695.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 6,
@@ -481,7 +578,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46707.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 20,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/o0480036014132718165.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 6,
@@ -494,7 +594,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/8009.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 21,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2019/03/7ab8be5a4c61a30f54bc20d63835688c55b79f33.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 6,
@@ -507,7 +610,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/8004.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 22,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2019/03/761a2a2dac9a35c9647e668b2b269944cf6f6954.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 6,
@@ -520,7 +626,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/8002.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 23,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2019/03/b982a4ec0ff5ad521bc9281eb215a10721ec9358.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 6,
@@ -533,7 +642,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/1133.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 24,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2018/05/f73516c85e3d8d26c258c77a85b1515e.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 7,
@@ -546,7 +658,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46734.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 25,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/megatokyo3.png",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 7,
@@ -559,7 +674,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 26,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 8,
@@ -572,7 +690,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 27,
+   "imageUrl": "https://prtimes.jp/i/7657/30/resize/d7657-30-153746-2.jpg",
+   "imageSource": "PR TIMES 官方新聞稿"
   },
   {
    "centerId": 9,
@@ -585,7 +706,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46786.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 28,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/goods20.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 9,
@@ -598,7 +722,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/3957.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 29,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2018/10/21621774868170_944.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 9,
@@ -611,7 +738,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/3985.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 30,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 10,
@@ -624,7 +754,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/43664.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 31,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 10,
@@ -637,7 +770,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/43644.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 32,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 11,
@@ -650,7 +786,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46710.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 33,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 11,
@@ -663,7 +802,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 34,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 11,
@@ -676,7 +818,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/39225.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 35,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 11,
@@ -689,7 +834,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/39223.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 36,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 12,
@@ -702,7 +850,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/48741.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 37,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/10/20241027_172909-scaled-e1730018262854-600x705.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 13,
@@ -715,7 +866,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46910.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 38,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/400x400.png",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 14,
@@ -728,7 +882,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46755.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 39,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/008.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 14,
@@ -741,7 +898,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 40,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 14,
@@ -754,7 +914,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/8231.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 41,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2019/03/81RFwESaWsL._SX355_-1.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 14,
@@ -767,7 +930,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/3009.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 42,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2018/08/goods10.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 15,
@@ -780,7 +946,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46701.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 43,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/pcodx_logo_800_600-600x450.png",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 16,
@@ -793,7 +962,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46696.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 44,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2024/08/500x500.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 17,
@@ -806,7 +978,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/54294.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 45,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/04/pch_logo800-600x450.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 18,
@@ -819,7 +994,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/60513.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 46,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/11/slider1-09-600x600.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 19,
@@ -832,7 +1010,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/56621.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 47,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2025/07/PCF_staffvoice_main_800-600px_5-600x450.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 19,
@@ -845,7 +1026,10 @@
    "sourceUrl": null,
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 48,
+   "imageUrl": null,
+   "imageSource": null
   },
   {
    "centerId": 20,
@@ -858,7 +1042,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/46697.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 49,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2022/08/logopin-600x445.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 20,
@@ -871,7 +1058,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/30597.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 50,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2022/08/4521329348841.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 20,
@@ -884,7 +1074,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/30600.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 51,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2022/08/4521329348834.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 20,
@@ -897,7 +1090,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/39148.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 52,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2023/08/2f718a6278951068e3ebeba32b296d8fdec5c431-600x333.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   },
   {
    "centerId": 20,
@@ -910,7 +1106,10 @@
    "sourceUrl": "https://www.pikashop.idv.tw/product/23922.html",
    "limited": false,
    "saleStart": null,
-   "saleEnd": null
+   "saleEnd": null,
+   "id": 53,
+   "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2021/07/main-600x338.jpg",
+   "imageSource": "pikashop 皮卡日本前線"
   }
  ],
  "events": [
