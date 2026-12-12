@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pokémon Center 清單</title>
+<meta name="description" content="Pokémon Center 中心、限定商品、徽章與活動唯讀清單">
+<meta name="theme-color" content="#e3350d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="寶可夢中心">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff8e1;color:#263238}
+header{position:sticky;top:0;background:#e3350d;color:#fff;padding:14px 16px;z-index:5}
+h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+.tabs{display:flex;gap:8px;padding:10px 16px 0}.tabs button{flex:1;padding:10px;border:0;border-radius:999px;background:#fff;font-size:16px;font-weight:700;box-shadow:0 1px 4px #0002}
+.tabs button.on{background:#263238;color:#fff}
+main{max-width:760px;margin:auto;padding:12px 14px 40px}
+h2{font-size:18px;margin:20px 2px 8px}.card{background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 5px #0001}
+.name{font-weight:800;font-size:16px}.alt{color:#607d8b;font-size:12px;margin-top:1px}.meta{color:#455a64;font-size:13px;margin-top:5px;line-height:1.55}
+.price{color:#c62828;font-weight:800}.tag{display:inline-block;background:#fff3c4;border-radius:999px;padding:1px 8px;font-size:12px;margin-right:4px}
+a{color:#1565c0;text-decoration:none}details.card summary{cursor:pointer;list-style:none}.prod{border-top:1px solid #eee;padding:9px 0}.prod:first-of-type{border-top:0}
+.icon{font-size:20px;margin-right:6px}footer{text-align:center;color:#78909c;font-size:12px;padding:20px}
+</style></head><body>
+<header><h1>Pokémon Center 清單</h1><p>中心・限定商品・徽章・活動（唯讀分享）</p></header>
+<nav class="tabs"><button id="tab-japan" class="on" onclick="show('japan')">日本</button><button id="tab-overseas" onclick="show('overseas')">海外</button><button id="tab-events" onclick="show('events')">活動</button></nav>
+<main id="app">載入中…</main>
+<footer>資料更新：<span id="updated"></span>・價格為原價，備註含代購參考價</footer>
+<script>
+let D=null,region='japan';
+const cur={JPY:'¥',TWD:'NT$',SGD:'S$',THB:'฿'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=c=>c==='徽章'?'🏅':c==='玩偶'?'🧸':c==='吉祥物'?'🔑':'🎁';
+function prod(p){return `<div class="prod"><span class="icon">${icon(p.category)}</span><span class="name">${esc(p.nameZh)}</span>${p.price!=null?` <span class="price">${cur[p.currency]||p.currency}${p.price.toLocaleString()}</span>`:''}<div class="alt">${esc(p.nameAlt)}</div><div class="meta"><span class="tag">${esc(p.category)}</span>${p.limited?'<span class="tag">期間限定</span>':''}${p.saleStart?esc(p.saleStart)+' 起 ':''}${p.saleEnd?'至 '+esc(p.saleEnd):''}<br>${esc(p.note)}${p.sourceUrl?` <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">商品頁</a>`:''}</div></div>`}
+function show(r){region=r;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+r).classList.add('on');render()}
+function render(){const app=document.getElementById('app');if(!D)return;
+ if(region==='events'){app.innerHTML='<h2>限定活動（臺北為主）</h2>'+D.events.map(e=>`<div class="card"><div class="name">${esc(e.title)}</div><div class="meta">${esc(e.startDate)}${e.endDate&&e.endDate!==e.startDate?' – '+esc(e.endDate):''} ${esc(e.timeText)}<br>${esc(e.detail)}${e.sourceUrl?` <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">官方公告</a>`:''}</div></div>`).join('')+'<h2>期間限定商品</h2>'+D.products.filter(p=>p.limited).map(p=>`<div class="card">${prod(p)}</div>`).join('');return}
+ const centers=D.centers.filter(c=>c.region===region);
+ app.innerHTML=centers.map(c=>{const ps=D.products.filter(p=>p.centerId===c.id);const badges=ps.filter(p=>p.category==='徽章');const others=ps.filter(p=>p.category!=='徽章');
+ return `<details class="card"><summary><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${ps.length} 筆（點開展開）</div></summary>${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('updated').textContent=d.updatedAt;render()}).catch(()=>{document.getElementById('app').textContent='資料載入失敗，請檢查網路後重新整理。'});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script></body></html>
