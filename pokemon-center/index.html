@@ -50,6 +50,14 @@ details.center summary{cursor:pointer;list-style:none}
 .jump{margin-top:8px;padding:6px 12px;border:1px solid #cfd8dc;border-radius:999px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#1565c0}
 .center-photo{width:100%;max-height:180px;object-fit:contain;background:#fffdf5;border-radius:10px;margin:8px 0}
 footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;line-height:1.7}
+
+#installBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px)}
+#installBar[hidden]{display:none}
+#installBtn{padding:13px 22px;border:0;border-radius:999px;background:#263238;color:#fff;font-size:16px;font-weight:800;box-shadow:0 4px 14px #0004;cursor:pointer;white-space:nowrap}
+#installClose{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:50%;background:#fff;color:#607d8b;font-size:15px;box-shadow:0 2px 8px #0003;cursor:pointer}
+#iosTip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:20;width:min(420px,calc(100vw - 32px));background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 20px #0003;font-size:14px;line-height:1.7}
+#iosTip[hidden]{display:none}
+body.has-install{padding-bottom:84px}
 @media(max-width:420px){.badge-grid{grid-template-columns:1fr 1fr}.thumb,.ph{width:48px;height:48px;flex-basis:48px}}
 </style></head><body>
 <header><h1>Pokémon Center 清單</h1><p>中心・限定商品・徽章・活動（標記只存在你的裝置）</p></header>
@@ -61,6 +69,8 @@ footer{text-align:center;color:#78909c;font-size:12px;padding:16px 20px 28px;lin
 <main id="app">載入中…</main>
 <footer>資料更新：<span id="updated"></span>・價格為原價，備註含代購參考價<br>
 圖片以連結方式引用，版權屬原權利人，詳見<a href="license.html">授權聲明</a><br><button class="clearmarks" onclick="clearMarks()">清除我的全部標記</button></footer>
+<div id="iosTip" hidden>點瀏覽器的「分享」按鈕（方框加箭頭），往下滑選「加入主畫面」，再點「加入」，就能像 App 一樣從主畫面開啟。</div>
+<div id="installBar" hidden><button id="installBtn">📲 安裝 Web App</button><button id="installClose" aria-label="關閉安裝提示">✕</button></div>
 <script>
 let D=null,tab='home',region='japan',query='',openCenter=null,hlProduct=null;
 const openSet=new Set();let badgeFilter='all';
@@ -110,5 +120,17 @@ function render(){const app=document.getElementById('app');if(!D)return;
   const badges=ps.filter(p=>p.category==='徽章'),others=ps.filter(p=>p.category!=='徽章');
   return `<details class="card center" ${openCenter===c.id||openSet.has(c.id)||q?'open':''} ontoggle="this.open?openSet.add(${c.id}):openSet.delete(${c.id})"><summary><div class="row">${c.imageUrl?`<img class="thumb" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)} Logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>🏅</div>'">`:'<div class="ph">🏅</div>'}<div class="grow"><span class="name">${esc(c.nameZh)}</span><div class="alt">${esc(c.nameAlt)}</div><div class="meta">${esc(c.city)}・${esc(c.address)}<br>招牌：${esc(c.mascot)}${c.note?'<br>'+esc(c.note):''}<br>限定商品 ${D.products.filter(p=>p.centerId===c.id).length} 筆・已買過 ${D.products.filter(p=>p.centerId===c.id&&getMark(p.id).status==='bought').length} 筆（點開展開）</div></div></div></summary>${c.imageUrl?`<img class="center-photo" src="${esc(c.imageUrl)}" alt="${esc(c.nameZh)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${c.imageSource?`<div class="meta"><small>圖片來源：${esc(c.imageSource)}</small></div>`:''}${badges.length?'<h2>徽章</h2>'+badges.map(prod).join(''):''}${others.length?'<h2>限定商品</h2>'+others.map(prod).join(''):''}</details>`}).join('')}
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('updated').textContent=d.updatedAt;render()}).catch(()=>{document.getElementById('app').textContent='資料載入失敗，請檢查網路後重新整理。'});
+
+let deferredPrompt=null;
+const installBar=document.getElementById('installBar'),installBtn=document.getElementById('installBtn'),iosTip=document.getElementById('iosTip');
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function showInstall(){if(isStandalone||sessionStorage.getItem('install-dismissed'))return;installBar.hidden=false;document.body.classList.add('has-install')}
+function hideInstall(){installBar.hidden=true;iosTip.hidden=true;document.body.classList.remove('has-install')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.textContent='📲 安裝 Web App';showInstall()});
+installBtn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;if(r.outcome==='accepted')hideInstall()}else if(isIOS){iosTip.hidden=!iosTip.hidden}};
+document.getElementById('installClose').onclick=()=>{sessionStorage.setItem('install-dismissed','1');hideInstall()};
+window.addEventListener('appinstalled',hideInstall);
+if(isIOS&&!isStandalone){installBtn.textContent='📲 加入主畫面';showInstall()}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script></body></html>
