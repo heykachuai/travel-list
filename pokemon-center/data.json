@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12",
+ "updatedAt": "2026-12-14",
  "centers": [
   {
    "id": 1,
@@ -1110,6 +1110,22 @@
    "id": 53,
    "imageUrl": "https://www.pikashop.idv.tw/wp-content/uploads/2021/07/main-600x338.jpg",
    "imageSource": "pikashop 皮卡日本前線"
+  },
+  {
+   "centerId": 1,
+   "category": "其他",
+   "nameZh": "Shachihata 客製化印章",
+   "nameAlt": "Shachihata",
+   "price": 530,
+   "currency": "TWD",
+   "note": "「與你一起 Holiday！」活動期間於 Pokémon Center TAIPEI 店內現場製作，每個 NT$530，名額有限。",
+   "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/",
+   "limited": true,
+   "saleStart": "2026-12-19",
+   "saleEnd": "2026-12-20",
+   "id": 54,
+   "imageUrl": null,
+   "imageSource": null
   }
  ],
  "events": [
@@ -1119,7 +1135,7 @@
    "startDate": "2026-12-05",
    "endDate": "2027-01-03",
    "timeText": "",
-   "detail": "活動期間消費即贈活動主視覺貼紙 1 張；單筆滿 NT$1,500 再贈「與你分享！禮卡（4 入組）」。購買指定遊戲軟體另贈原創禮物袋。",
+   "detail": "聖誕主題店內裝飾。活動期間於 Pokémon Center TAIPEI 消費即贈活動主視覺貼紙 1 張；單筆滿 NT$1,500（含稅）再贈「與你分享！禮卡（4 入組）」。購買指定遊戲軟體贈寶可夢中心原創禮物袋，同時購買 Nintendo Switch 2 主機與指定遊戲軟體再贈原創軟質收納包。贈品數量有限、贈完為止，每人每日每贈品限贈 1 份。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1128,7 +1144,7 @@
    "startDate": "2026-12-05",
    "endDate": "2027-01-03",
    "timeText": "",
-   "detail": "到店內專用櫃台，用 Pokémon HOME 讀取 NFC 領取紀念獎牌。",
+   "detail": "到店內領取獎牌專用櫃台，用智慧型手機版 Pokémon HOME 讀取 NFC 領取「Pokémon Center TAIPEI 與你一起 Holiday！」紀念獎牌；每日限發行 1 次，發行限制於每天上午 8 點重置。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1137,7 +1153,7 @@
    "startDate": "2026-12-12",
    "endDate": "2027-01-03",
    "timeText": "10:00–10:45 發放",
-   "detail": "12/12、12/13、12/19、12/25、12/26、12/27、1/1、1/2、1/3 實施入店整理券，於新光三越 A11 1F 入口發放。",
+   "detail": "12/19、12/25、12/26、12/27、1/1、1/2、1/3 實施入店整理券入場管理，10:00–10:45 於新光三越台北信義新天地 A11 1 樓入口（香堤大道廣場側）指定場所發放；整理券僅限當日有效、每人限領 1 張。未公告日期也可能依人潮臨時實施入場管制。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1146,7 +1162,7 @@
    "startDate": "2026-12-17",
    "endDate": "2026-12-17",
    "timeText": "12:00、14:00、16:00、18:00",
-   "detail": "聖誕姿態的皮卡丘在店內登場。",
+   "detail": "聖誕姿態的皮卡丘在 Pokémon Center TAIPEI 店內登場，12/17 與 12/24 兩天各四場。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1155,7 +1171,7 @@
    "startDate": "2026-12-19",
    "endDate": "2026-12-20",
    "timeText": "11:00–18:00",
-   "detail": "現場製作專屬寶可夢印章，每個 NT$530。",
+   "detail": "於 Pokémon Center TAIPEI 店內舉辦客製化印章活動，每個印章 NT$530，參加名額有限。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1164,7 +1180,7 @@
    "startDate": "2026-12-24",
    "endDate": "2026-12-24",
    "timeText": "12:00、14:00、16:00、18:00",
-   "detail": "聖誕姿態的皮卡丘在店內登場。",
+   "detail": "聖誕姿態的皮卡丘在 Pokémon Center TAIPEI 店內登場，12/17 與 12/24 兩天各四場。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1173,7 +1189,7 @@
    "startDate": "2026-12-28",
    "endDate": "2026-12-28",
    "timeText": "15:00–20:30",
-   "detail": "寶可夢卡牌對戰體驗，免費參加，現場報名。",
+   "detail": "寶可夢卡牌對戰體驗（STEP1 對戰試玩），免費參加，現場報名 14:30 開始、20:00 截止，名額有限。12/28、12/29、1/3 三天舉辦，參加可獲得活動好禮。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1182,7 +1198,7 @@
    "startDate": "2026-12-29",
    "endDate": "2026-12-29",
    "timeText": "15:00–20:30",
-   "detail": "寶可夢卡牌對戰體驗，免費參加，現場報名。",
+   "detail": "寶可夢卡牌對戰體驗（STEP1 對戰試玩），免費參加，現場報名 14:30 開始、20:00 截止，名額有限。12/28、12/29、1/3 三天舉辦，參加可獲得活動好禮。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   },
   {
@@ -1191,7 +1207,7 @@
    "startDate": "2027-01-03",
    "endDate": "2027-01-03",
    "timeText": "15:00–20:30",
-   "detail": "寶可夢卡牌對戰體驗，免費參加，現場報名。",
+   "detail": "寶可夢卡牌對戰體驗（STEP1 對戰試玩），免費參加，現場報名 14:30 開始、20:00 截止，名額有限。12/28、12/29、1/3 三天舉辦，參加可獲得活動好禮。",
    "sourceUrl": "https://tw.portal-pokemon.com/topics/post-7017/"
   }
  ]
